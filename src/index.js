@@ -26,41 +26,45 @@ const parseArgs = () => {
   rl.prompt();
 
   rl.on('line', async (command) => {
-    const [typedCommand, arg1, arg2] = command.trim().split(' ');
+    const [typedCommand, arg1, arg2] = command.trim().split(/\s+/);
 try {
     if (typedCommand === '.exit') {
       rl.close();
   }
-    if (typedCommand === 'cat') {
+    else if (typedCommand === 'cat') {
       await  read(arg1);
     }
-    if (typedCommand === 'add') {
+    else if (typedCommand === 'add') {
       await createFile(arg1);
     }
-    if (typedCommand === 'mkdir') {
+    else if (typedCommand === 'mkdir') {
       await createDir(arg1);
     }
-    if (typedCommand === 'rn') {
+    else if (typedCommand === 'rn') {
       await rename(arg1, arg2);
     }
-    if (typedCommand === 'cp') {
+    else if (typedCommand === 'cp') {
       await copy(arg1, arg2);
     }
-    if (typedCommand === 'mv') {
+    else if (typedCommand === 'mv') {
       await move(arg1, arg2);
     }
-    if (typedCommand === 'rm') {
+    else if (typedCommand === 'rm') {
       await deleteFile(arg1);
     }
-    if (typedCommand === 'compress') {
+    else if (typedCommand === 'compress') {
       await compress(arg1, arg2);
     }
-    if (typedCommand === 'decompress') {
+    else if (typedCommand === 'decompress') {
       await decompress(arg1, arg2);
     }
-    if (typedCommand === 'hash') {
+    else if (typedCommand === 'hash') {
       await calculateHash(arg1);
+    } else {
+       console.log('Invalid input');
     }
+    console.log(`You are currently in ${process.cwd()}`);
+    rl.prompt();
   } catch {
      console.log('Operation failed');
   }

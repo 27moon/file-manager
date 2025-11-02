@@ -2,6 +2,10 @@ import fs from 'fs';
 import crypto from 'crypto';
 
 export const calculateHash = async (pathToFile) => {
+    if (!pathToFile) {
+      console.log('Invalid input');
+      return;
+  }
     try {
         const hash = crypto.createHash('sha256');
         const readStream = fs.createReadStream(pathToFile);
