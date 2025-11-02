@@ -1,11 +1,13 @@
 import readline from 'readline';
-import {read} from './operations/read.js'
-import {createFile} from './operations/createFile.js'
-import {createDir} from './operations/createDir.js'
-import {rename} from './operations/rename.js'
-import {copy} from './operations/copy.js'
-import {move} from './operations/move.js'
-import {deleteFile} from './operations/delete.js'
+import {read} from './basicOperations/read.js'
+import {createFile} from './basicOperations/createFile.js'
+import {createDir} from './basicOperations/createDir.js'
+import {rename} from './basicOperations/rename.js'
+import {copy} from './basicOperations/copy.js'
+import {move} from './basicOperations/move.js'
+import {deleteFile} from './basicOperations/delete.js'
+import {compress} from './compression/compress.js'
+import {decompress} from './compression/decompress.js'
 
 const parseArgs = () => {
   const args = process.argv.slice(2);
@@ -48,6 +50,12 @@ try {
     }
     if (typedCommand === 'rm') {
       await deleteFile(arg1);
+    }
+    if (typedCommand === 'compress') {
+      await compress(arg1, arg2);
+    }
+    if (typedCommand === 'decompress') {
+      await decompress(arg1, arg2);
     }
   } catch {
      console.log('Operation failed');
