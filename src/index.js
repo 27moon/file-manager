@@ -9,6 +9,7 @@ import {deleteFile} from './basicOperations/delete.js'
 import {compress} from './compression/compress.js'
 import {decompress} from './compression/decompress.js'
 import {calculateHash} from './hash/hash.js'
+import {commandsOS} from './OSinfo/commands.js'
 
 const parseArgs = () => {
   const args = process.argv.slice(2);
@@ -60,7 +61,11 @@ try {
     }
     else if (typedCommand === 'hash') {
       await calculateHash(arg1);
-    } else {
+    } 
+    else if (typedCommand === 'os') {
+      await commandsOS(arg1);
+    }
+    else {
        console.log('Invalid input');
     }
     console.log(`You are currently in ${process.cwd()}`);
