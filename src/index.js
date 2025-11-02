@@ -8,6 +8,7 @@ import {move} from './basicOperations/move.js'
 import {deleteFile} from './basicOperations/delete.js'
 import {compress} from './compression/compress.js'
 import {decompress} from './compression/decompress.js'
+import {calculateHash} from './hash/hash.js'
 
 const parseArgs = () => {
   const args = process.argv.slice(2);
@@ -56,6 +57,9 @@ try {
     }
     if (typedCommand === 'decompress') {
       await decompress(arg1, arg2);
+    }
+    if (typedCommand === 'hash') {
+      await calculateHash(arg1);
     }
   } catch {
      console.log('Operation failed');
